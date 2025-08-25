@@ -1,0 +1,48 @@
+{
+    "uid": "demo-counter",
+    "title": "Prometheus Demo Counter",
+    "schemaVersion": 38,
+    "version": 1,
+    "editable": true,
+    "refresh": "5s",
+    "time": {"from": "now-15m", "to": "now"},
+    "panels": [
+      {
+        "type": "timeseries",
+        "title": "demo_counter_total (raw value)",
+        "gridPos": {"h": 8, "w": 24, "x": 0, "y": 0},
+        "targets": [
+          {"refId": "A", "expr": "demo_counter_total"}
+        ],
+        "options": {
+          "legend": {"displayMode": "list", "placement": "bottom"},
+          "tooltip": {"mode": "single"}
+        }
+      },
+      {
+        "type": "stat",
+        "title": "Rate (per second)",
+        "gridPos": {"h": 6, "w": 8, "x": 0, "y": 8},
+        "targets": [
+          {"refId": "B", "expr": "rate(demo_counter_total[1m])"}
+        ]
+      },
+      {
+        "type": "stat",
+        "title": "Last increment timestamp",
+        "gridPos": {"h": 6, "w": 8, "x": 8, "y": 8},
+        "targets": [
+          {"refId": "C", "expr": "demo_counter_last_increment_timestamp"}
+        ]
+      },
+      {
+        "type": "stat",
+        "title": "Total count (current)",
+        "gridPos": {"h": 6, "w": 8, "x": 16, "y": 8},
+        "targets": [
+          {"refId": "D", "expr": "demo_counter_total"}
+        ]
+      }
+    ]
+  }
+  
